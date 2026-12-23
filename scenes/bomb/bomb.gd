@@ -1,3 +1,4 @@
+class_name Bomb
 extends Node2D
 
 signal bomb_exploded
@@ -10,6 +11,7 @@ signal bomb_exploded
 var duration: float = 0.0
 var time_left: float = 0.0
 var running: bool = false
+var burn_rate: float = 1.0
 
 
 func _ready() -> void:
@@ -20,15 +22,55 @@ func _ready() -> void:
 	_update_fire_position()
 
 
-func set_bomb_timer(seconds: float) -> void:
+## Full fuse, not burning yet.
+func arm(seconds: float) -> void:
 	duration = max(0.001, seconds)
 	time_left = duration
-	running = true
-
-	# reset visuals
+	burn_rate = 1.0
+	running = false
 	fuse_bar.value = 100
-	fuse_fire.emitting = true
+	fuse_fire.emitting = false
 	_update_fire_position()
+
+
+func light_fuse() -> void:
+	running = true
+	fuse_fire.emitting = true
+
+
+func set_bomb_timer(seconds: float) -> void:
+	arm(seconds)
+	light_fuse()
+
+
+func add_time(seconds: float) -> void:
+	time_left = clampf(time_left + seconds, 0.0, duration)
+
+
+## The fuse races to zero in `seconds` (never slower than normal).
+func burn_out(seconds: float) -> void:
+	burn_rate = maxf(1.0, time_left / maxf(0.001, seconds))
+
+
+func restore_time(new_time_left: float) -> void:
+	burn_rate = 1.0
+	time_left = clampf(new_time_left, 0.0, duration)
+
+
+func get_ratio() -> float:
+	return time_left / duration if duration > 0.0 else 1.0
+
+
+func look_at_point(_global_pos: Vector2) -> void:
+	pass
+
+
+func play_defused() -> void:
+	pass
+
+
+func play_exploded() -> void:
+	pass
 
 
 func stop_bomb() -> void:
@@ -49,7 +91,7 @@ func _process(delta: float) -> void:
 		bomb_exploded.emit()
 		return
 
-	time_left -= delta
+	time_left -= delta * burn_rate
 	if time_left < 0.0:
 		time_left = 0.0
 
