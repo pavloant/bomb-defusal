@@ -1,6 +1,6 @@
 # Credits
 
-**Bomb Defusal** - Game by the Bomb Defusal author
+**Bomb Defusal** - Game by BaldMoveGames
 
 (The in-game list is `scenes/main_menu/credits_text.gd`; keep both in step. The
 author's name is the constant `GAME_AUTHOR` there.)

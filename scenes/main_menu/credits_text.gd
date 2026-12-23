@@ -2,8 +2,7 @@ class_name CreditsText
 ## The in-game credits. CREDITS.md in the project root has the same list with all
 ## links; keep the two in step.
 
-## Replace with your own name.
-const GAME_AUTHOR := "Game by the Bomb Defusal author"
+const GAME_AUTHOR := "Game by BaldMoveGames"
 
 enum Style { TITLE, TEXT, LINK, GAP }
 
