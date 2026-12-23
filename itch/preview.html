@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Podgląd stron</title>
+<style>
+@font-face{font-family:Bold;src:url(../assets/BoldPixels.ttf)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}img{max-width:100%;image-rendering:pixelated;display:block}
+.note{background:#fff;color:#333;padding:10px 20px;font-size:14px}section{padding:24px 16px}.col{max-width:960px;margin:auto;padding:0 0 24px}.pad{padding:0 24px}
+h2{font:24px/1.2 Bold,monospace;margin:28px 0 8px}.btn{display:inline-block;background:#f28026;color:#1f1409;font-weight:700;padding:10px 22px;border-radius:3px}
+#g{background:#1f1c19 url(game/background.png);color:#ede8e3}#g .col{background:#2b2724}#g a{color:#f8a04a}#g h2{color:#f8d878}
+.embed{width:768px;max-width:100%;aspect-ratio:768/720;margin:20px auto;background:url(game/embed-background.png) center/cover;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:minmax(0,553px) 1fr;gap:24px}.shots{display:grid;gap:10px;align-content:start}
+#p{background:#f4ecd8 url(profile/background.png);color:#2b345c}#p .col{background:#fffaf0}#p a{color:#b0421a}.who{display:flex;gap:20px;align-items:flex-start;margin-top:20px}.who img{width:120px}
+.card{width:300px;margin-top:20px}.card b{display:block;margin-top:8px;color:#b0421a}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.who{flex-direction:column}}
+</style>
+<div class="note">Podgląd poglądowy: układ itch będzie trochę inny. Poniżej strona gry, a pod nią profil.</div>
+<section id="g"><div class="col"><img src="game/banner.png" alt="Bomb Defusal"><div class="embed"><span class="btn">Run game</span></div>
+<div class="pad two"><div><p><strong>The fuse is lit. The bomb is staring at you. You have about half a minute.</strong></p>
+<p>Step on every plate exactly as many times as its number says, then finish on <strong>D</strong> before the spark reaches the bomb. Every plate you use up shatters behind you, so one careless turn can leave you with nowhere to go.</p>
+<p>Stuck? The fuse goes wild. You have two and a half seconds to hit rewind.</p>
+
+<h2>What is inside</h2>
+<ul>
+<li><strong>15 bombs</strong> to defuse, from The Dud to Big Bertha, with up to three stars each</li>
+<li><strong>Night Shift</strong>, an endless mode with one life and a high score to beat</li>
+<li><strong>Portals</strong> that bend your route and <strong>coolant</strong> that buys you a few more seconds</li>
+<li><strong>Rewinds</strong>, because everybody steps on the wrong plate sometimes</li>
+<li>A bomb with feelings. Mostly panic.</li>
+</ul>
+
+<h2>Controls</h2>
+<ul>
+<li><strong>Move:</strong> arrow keys, WASD, gamepad D-pad, or click / drag onto the next plate</li>
+<li><strong>Rewind one step:</strong> Z or Backspace (gamepad: X)</li>
+<li><strong>Restart the bomb:</strong> R (gamepad: Y)</li>
+<li><strong>Pause:</strong> Esc or P (gamepad: Start)</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>Sensitive to flashing lights? The game has bright explosions. Turn off <em>Flashes</em> and <em>Screen shake</em> in the settings.</li>
+<li>Progress is saved in your browser, or on your computer in the downloadable version.</li>
+<li>Linux: if the game does not start, make the file executable with <code>chmod +x BombDefusal.x86_64</code></li>
+</ul>
+
+<h2>Credits</h2>
+<p>A game by <strong>nieGRAMotny</strong>, made with <a href="https://godotengine.org">Godot Engine</a>. The original prototype is mine; the finished game was built with the help of generative AI (Claude), including code, graphics, sound and text.</p>
+<p>Font: <a href="https://yukipixels.itch.io/boldpixels">BoldPixels</a> by YukiPixels, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Menu music and some of the sounds: <a href="https://kenney.nl">Kenney</a>, CC0.</p>
+</div><div class="shots"><img src="game/gameplay.gif" alt=""><img src="game/kaboom.gif" alt=""><img src="game/screenshots/1-portal.png" alt=""><img src="game/screenshots/2-danger.png" alt=""><img src="game/screenshots/5-bombs.png" alt=""></div></div></div></section>
+<section id="p"><div class="col"><img src="profile/banner.png" alt="nieGRAMotny"><div class="pad"><div class="who"><img src="profile/avatar.png" alt=""><div><p><strong>nieGRAMotny</strong> <em>(Polish, adj.)</em></p>
+<ol>
+<li>Unable to read or write.</li>
+<li>Has <strong>GRAM</strong> in the middle, which means <em>"I play"</em>.</li>
+</ol>
+<p>I make small games. Short to learn, hard to put down, spelling not guaranteed.</p>
+<p>Start with <strong>Bomb Defusal</strong>: a puzzle about walking on plates while a bomb watches you do it.</p>
+<p><em>PL: Robię małe gry. Z ortografią bywa różnie, z graniem dużo lepiej.</em></p>
+</div></div>
+<div class="card"><img src="game/cover.gif" alt=""><b>Bomb Defusal</b>Step on every plate before the fuse runs out. The bomb is watching.</div></div></div></section></html>
