@@ -18,7 +18,7 @@ const MAX_REWINDS: int = 5
 # Taking coolant back never kills on the spot.
 const MIN_TIME_AFTER_REWIND: float = 1.0
 
-const THREE_STARS_RATIO: float = 0.45
+const THREE_STARS_RATIO: float = 0.5
 const TWO_STARS_RATIO: float = 0.2
 
 const SCORE_PER_STEP: int = 10

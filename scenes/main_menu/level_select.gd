@@ -63,7 +63,7 @@ func _show_info(index: int) -> void:
 	match cell.stars:
 		0: note_label.text = "Not defused yet"
 		1: note_label.text = "Finish with 20 % of the fuse for 2 stars"
-		2: note_label.text = "Finish with 45 % of the fuse for 3 stars"
+		2: note_label.text = "Finish with %d %% of the fuse for 3 stars" % roundi(Game.THREE_STARS_RATIO * 100)
 		_: note_label.text = "Perfectly defused"
 
 

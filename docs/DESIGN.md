@@ -22,7 +22,7 @@ reaches the bomb. The starting plate **S** can only be left, once.
 - **Portal plates** (a pair): permanent, unnumbered; entering one puts you on the other.
 - **Coolant plates**: value 1; breaking one adds seconds to the fuse.
 - **Campaign**: 15 hand-named bombs, fixed seeds, rising difficulty. 1-3 stars by
-  fuse left (>= 45 % = 3, >= 20 % = 2).
+  fuse left (>= 50 % = 3, >= 20 % = 2).
 - **Endless** ("night shift"): one life, boards grow, rewinds carry over (+1 per
   bomb, max 5), score = steps x 10 + seconds left x 5. Best score is saved.
 
