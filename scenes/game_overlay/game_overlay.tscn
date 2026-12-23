@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dthapwi8k3pw6" path="res://scenes/game_overlay/game_overlay.gd" id="1_w3jfy"]
 [ext_resource type="LabelSettings" uid="uid://ctmrpo8kepg8n" path="res://resources/game_overlay_label.tres" id="2_didfi"]
 [ext_resource type="LabelSettings" path="res://scenes/hud/hud_label.tres" id="3_hud"]
-[ext_resource type="Theme" path="res://scenes/game_overlay/button_theme.tres" id="4_theme"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="4_theme"]
 [ext_resource type="Texture2D" path="res://scenes/game_overlay/star.png" id="5_star"]
 [ext_resource type="Texture2D" path="res://scenes/game_overlay/star_empty.png" id="6_empty"]
 

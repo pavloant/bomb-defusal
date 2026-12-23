@@ -7,6 +7,9 @@ extends Node
 const MUSIC_BUS := &"Music"
 const SFX_BUS := &"SFX"
 
+const MASTER_DB: float = -2.0          # headroom for many sounds at once
+const LIMIT_DB: float = -1.0
+
 const POOL_SIZE: int = 14
 const SAME_SOUND_GAP_MSEC: int = 28     # a whole board of plates landing must not clip
 
@@ -263,6 +266,11 @@ func _create_buses() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 			AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
+	AudioServer.set_bus_volume_db(0, MASTER_DB)
+	var limiter := AudioEffectHardLimiter.new()
+	limiter.ceiling_db = LIMIT_DB
+	AudioServer.add_bus_effect(0, limiter)
+
 	# Web builds play samples, which skip bus effects: there only the volume drops.
 	_low_pass = AudioEffectLowPassFilter.new()
 	_low_pass.cutoff_hz = OPEN_CUTOFF_HZ

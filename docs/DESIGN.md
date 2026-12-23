@@ -67,7 +67,14 @@ UI scenes call `Sfx` for their own clicks. Scenes:
 `res://scenes/main_menu/main_menu.tscn`, `res://scenes/game/game.tscn`,
 `res://scenes/pause_menu/pause_menu.tscn` (instanced by Game).
 
-Sound names: `ui_move`, `ui_accept`, `ui_back`, `plate_land`, `plate_break`,
+Added while building: `Levels.get_fuse_time(level, steps)` and an optional `run_seed` for
+`get_endless`; `Bomb.get_ball_position()`, `get_flame_position()`, `set_light()`,
+`chill()`; `Selector.teleport_to_grid_pos()`, `set_light()`; `Sfx.is_muffled`,
+`stop_all()`; `Progress.fullscreen`, `set_fullscreen()`; `PauseMenu.can_restart`,
+`is_open`, `close()`. Plate positions passed to `Effects` are tile centres. `Effects`
+draws its own grey background, so `Game` must not add an opaque one.
+
+Sound names: `step`, `wipe`, `ui_move`, `ui_accept`, `ui_back`, `plate_land`, `plate_break`,
 `blocked`, `portal`, `coolant`, `ignite`, `tick`, `stuck`, `rewind`, `explosion`,
 `defused`, `star`, `new_best`.
 

@@ -437,7 +437,9 @@ func _on_bomb_exploded() -> void:
 	Sfx.set_muffled(true)
 	Sfx.play(&"explosion")
 
-	_show_result_after(LOSS_OVERLAY_DELAY, _get_loss_result())
+	var result := _get_loss_result()
+	result["lost"] = true
+	_show_result_after(LOSS_OVERLAY_DELAY, result)
 
 
 func _get_loss_result() -> Dictionary:

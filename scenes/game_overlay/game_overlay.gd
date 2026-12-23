@@ -11,6 +11,9 @@ const STAR_POP_TIME: float = 0.18
 const SLIDE_DISTANCE: float = 24.0
 const SLIDE_TIME: float = 0.2
 
+const COLOR_DEFUSED := Color("f8d878")
+const COLOR_LOST := Color("ec5a34")
+
 @export var star_texture: Texture2D
 @export var star_empty_texture: Texture2D
 
@@ -29,6 +32,7 @@ var _silent_focus: bool = false
 
 func _ready() -> void:
 	_panel_y = panel.position.y
+	title_label.label_settings = title_label.label_settings.duplicate()
 	hide_all()
 
 	# Wire buttons to signals
@@ -80,9 +84,10 @@ func hide_all() -> void:
 
 
 ## Keys: `title`, `info` (up to three lines), `stars` (-1 hides the row), `next` (bool),
-## `retry` (bool), `focus_menu` (bool), `sound` optional name played at the end.
+## `lost` (bool), `retry` (bool), `focus_menu` (bool), `sound` optional name played at the end.
 func show_result(result: Dictionary) -> void:
 	title_label.text = result["title"]
+	title_label.label_settings.font_color = COLOR_LOST if result.get("lost", false) else COLOR_DEFUSED
 	info_label.text = result["info"]
 	next_button.visible = result.get("next", false)
 	restart_button.visible = result.get("retry", true)
