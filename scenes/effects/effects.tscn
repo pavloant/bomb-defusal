@@ -1,6 +1,193 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/effects/effects.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/effects/debris.gd" id="2"]
+[ext_resource type="Script" path="res://scenes/effects/strokes.gd" id="3"]
+[ext_resource type="Script" path="res://scenes/effects/burst_pool.gd" id="4"]
+[ext_resource type="Texture2D" path="res://scenes/effects/light_0.png" id="5"]
+[ext_resource type="Shader" path="res://shaders/warp.gdshader" id="10"]
+[ext_resource type="Shader" path="res://shaders/rewind.gdshader" id="11"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="12"]
+[ext_resource type="Shader" path="res://shaders/fireball.gdshader" id="13"]
+[ext_resource type="Shader" path="res://shaders/scorch.gdshader" id="14"]
+[ext_resource type="Shader" path="res://shaders/drift.gdshader" id="15"]
+
+[sub_resource type="ShaderMaterial" id="warp"]
+shader = ExtResource("10")
+
+[sub_resource type="ShaderMaterial" id="tape"]
+shader = ExtResource("11")
+
+[sub_resource type="ShaderMaterial" id="vignette"]
+shader = ExtResource("12")
+
+[sub_resource type="ShaderMaterial" id="fireball"]
+shader = ExtResource("13")
+shader_parameter/progress = 1.0
+shader_parameter/size = 224.0
+
+[sub_resource type="ShaderMaterial" id="scorch"]
+shader = ExtResource("14")
+shader_parameter/size = Vector2(150, 96)
+
+[sub_resource type="ShaderMaterial" id="motes"]
+shader = ExtResource("15")
+shader_parameter/area = Vector2(272, 256)
+shader_parameter/drift = Vector2(2.5, -1.5)
+shader_parameter/sway = 7.0
+shader_parameter/tint = Color(0.92, 0.9, 0.87, 0.8)
+shader_parameter/tint_alt = Color(0.25, 0.23, 0.2, 0.45)
+shader_parameter/twinkle = 0.8
+shader_parameter/big_share = 0.12
+
+[sub_resource type="ShaderMaterial" id="ash"]
+shader = ExtResource("15")
+shader_parameter/area = Vector2(272, 256)
+shader_parameter/drift = Vector2(-5, 15)
+shader_parameter/sway = 9.0
+shader_parameter/tint = Color(0.98, 0.93, 0.9, 0.85)
+shader_parameter/tint_alt = Color(0.12, 0.1, 0.09, 0.9)
+shader_parameter/twinkle = 0.0
+shader_parameter/big_share = 0.35
+
+[sub_resource type="ShaderMaterial" id="embers"]
+shader = ExtResource("15")
+shader_parameter/area = Vector2(272, 256)
+shader_parameter/drift = Vector2(4, -22)
+shader_parameter/sway = 12.0
+shader_parameter/tint = Color(1, 0.62, 0.2, 1)
+shader_parameter/tint_alt = Color(0.86, 0.27, 0.11, 1)
+shader_parameter/twinkle = 0.75
+shader_parameter/big_share = 0.2
+
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
 
 [node name="Effects" type="Node2D"]
+z_index = 20
 script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+z_index = -100
+z_as_relative = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 288.0
+offset_bottom = 272.0
+mouse_filter = 2
+color = Color(0.5686275, 0.54509807, 0.54901963, 1)
+
+[node name="Room" type="CanvasModulate" parent="."]
+
+[node name="BlastLight" type="PointLight2D" parent="."]
+enabled = false
+color = Color(1, 0.6, 0.3, 1)
+texture = ExtResource("5")
+
+[node name="Scorch" type="ColorRect" parent="."]
+visible = false
+material = SubResource("scorch")
+offset_right = 150.0
+offset_bottom = 96.0
+mouse_filter = 2
+
+[node name="Fireball" type="ColorRect" parent="."]
+visible = false
+material = SubResource("fireball")
+offset_right = 224.0
+offset_bottom = 224.0
+mouse_filter = 2
+
+[node name="Debris" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Strokes" type="Node2D" parent="."]
+material = SubResource("unshaded")
+script = ExtResource("3")
+
+[node name="Bursts" type="Node2D" parent="."]
+script = ExtResource("4")
+
+[node name="Motes" type="GPUParticles2D" parent="."]
+position = Vector2(128, 120)
+amount = 20
+lifetime = 600.0
+explosiveness = 1.0
+fixed_fps = 0
+interpolate = false
+local_coords = true
+visibility_rect = Rect2(-140, -132, 280, 264)
+process_material = SubResource("motes")
+
+[node name="Ash" type="GPUParticles2D" parent="."]
+visible = false
+position = Vector2(128, 120)
+emitting = false
+amount = 54
+lifetime = 600.0
+explosiveness = 1.0
+fixed_fps = 0
+interpolate = false
+local_coords = true
+visibility_rect = Rect2(-140, -132, 280, 264)
+process_material = SubResource("ash")
+
+[node name="Embers" type="GPUParticles2D" parent="."]
+visible = false
+material = SubResource("unshaded")
+position = Vector2(128, 120)
+emitting = false
+amount = 34
+lifetime = 600.0
+explosiveness = 1.0
+fixed_fps = 0
+interpolate = false
+local_coords = true
+visibility_rect = Rect2(-140, -132, 280, 264)
+process_material = SubResource("embers")
+
+[node name="ScreenFx" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Vignette" type="ColorRect" parent="ScreenFx"]
+visible = false
+material = SubResource("vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.98, 0.94, 1)
+
+[node name="Warp" type="ColorRect" parent="ScreenFx"]
+visible = false
+material = SubResource("warp")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.98, 0.94, 1)
+
+[node name="Tape" type="ColorRect" parent="ScreenFx"]
+visible = false
+material = SubResource("tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.98, 0.94, 1)
+
+[node name="Flash" type="ColorRect" parent="ScreenFx"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.98, 0.94, 1)

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/effects/effects_demo.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b8cfreb6gvv3e" path="res://scenes/play_plate/play_plate.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bn0rtwjn3iqqo" path="res://scenes/selector/selector.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://c038k74yxl07x" path="res://scenes/bomb/bomb.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/effects/effects.tscn" id="5"]
+[ext_resource type="LabelSettings" uid="uid://crv756130g718" path="res://resources/plate_label.tres" id="6"]
+
+[node name="EffectsDemo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="PlayPlate" parent="." instance=ExtResource("2")]
+position = Vector2(16, 40)
+
+[node name="Plates" type="Node2D" parent="."]
+
+[node name="Selector" parent="." instance=ExtResource("3")]
+
+[node name="Bomb" parent="." instance=ExtResource("4")]
+position = Vector2(186, 48)
+
+[node name="Effects" parent="." instance=ExtResource("5")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HelpTop" type="Label" parent="Hud"]
+offset_left = 2.0
+offset_right = 254.0
+offset_bottom = 36.0
+mouse_filter = 2
+label_settings = ExtResource("6")
+
+[node name="HelpBottom" type="Label" parent="Hud"]
+offset_left = 2.0
+offset_top = 205.0
+offset_right = 254.0
+offset_bottom = 240.0
+mouse_filter = 2
+label_settings = ExtResource("6")
