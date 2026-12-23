@@ -27,6 +27,7 @@ var _game: Game
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	var save_before := _read_save()
 	Progress.set_script(load("res://tests/progress_mock.gd"))
 	Engine.time_scale = TIME_SCALE
@@ -40,6 +41,7 @@ func _ready() -> void:
 		"rewind": _test_stuck_and_rewind,
 		"stuck": _test_stuck_explodes,
 		"restart": _test_timeout_and_restart,
+		"pause": _test_pause,
 		"finale": _test_finale,
 		"endless": _test_endless,
 	}
@@ -52,7 +54,16 @@ func _ready() -> void:
 
 	_check(_read_save() == save_before, "the save file is unchanged")
 	print("%s: %d checks, %d failed" % ["PASS" if _failures == 0 else "FAIL", _checks, _failures])
+	await _silence()
 	get_tree().quit(0 if _failures == 0 else 1)
+
+
+## Sounds that still play at exit are reported as leaks. The audio thread needs a moment.
+func _silence() -> void:
+	for player: AudioStreamPlayer in Sfx.find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+	Sfx.process_mode = Node.PROCESS_MODE_DISABLED
+	await get_tree().create_timer(0.3, true, false, true).timeout
 
 
 func _read_save() -> String:
@@ -150,6 +161,7 @@ func _open_game(mode: int, level_index: int) -> void:
 	Progress.mode = mode as Progress.Mode
 	Progress.level_index = level_index
 	_game = GAME_SCENE.instantiate()
+	_game.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_game)
 	_check(_game.state == Game.GameState.INTRO, "starts with the intro")
 	await _wait_for_state(Game.GameState.INSPECT)
@@ -364,6 +376,32 @@ func _test_timeout_and_restart() -> void:
 	await _wait_for_state(Game.GameState.INSPECT)
 	await _solve_with_keys()
 	_check(_game.state == Game.GameState.WON, "the restarted board can be won")
+	await _close_game()
+
+
+func _test_pause() -> void:
+	if not ResourceLoader.exists(Game.PAUSE_MENU_SCENE):
+		print("Pause: skipped, there is no pause menu yet")
+		return
+	print("Pause")
+	await _open_game(Progress.Mode.CAMPAIGN, 1)
+	await _wait_for_state(Game.GameState.PLAYING)
+	await _press(&"pause")
+	_check(get_tree().paused, "the pause key pauses")
+	var time_left := _game.bomb.time_left
+	for i in range(10):
+		await get_tree().process_frame
+	_check(_game.bomb.time_left == time_left, "the fuse waits")
+	await _press(&"pause")
+	_check(not get_tree().paused, "the pause key also resumes")
+	for i in range(3):
+		await get_tree().process_frame
+	_check(_game.bomb.time_left < time_left and _game.state == Game.GameState.PLAYING, "the fuse burns on")
+
+	await _press(&"pause")
+	_game._pause_menu.emit_signal("restart_requested")
+	get_tree().paused = false
+	_check(_game.state == Game.GameState.INTRO, "RESTART in the menu restarts")
 	await _close_game()
 
 

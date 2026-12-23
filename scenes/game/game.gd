@@ -92,6 +92,8 @@ func _load_pause_menu() -> void:
 	if not ResourceLoader.exists(PAUSE_MENU_SCENE):
 		return
 	_pause_menu = load(PAUSE_MENU_SCENE).instantiate()
+	if "can_restart" in _pause_menu:
+		_pause_menu.set("can_restart", not _is_endless())
 	add_child(_pause_menu)
 	_pause_menu.connect("resumed", _on_pause_menu_resumed)
 	_pause_menu.connect("restart_requested", _on_pause_menu_restart_requested)
@@ -523,6 +525,11 @@ func _on_pause_menu_restart_requested() -> void:
 
 
 func _leave_to_menu() -> void:
+	# nothing may happen behind the transition
+	set_process(false)
+	set_process_unhandled_input(false)
+	selector_controller.input_enabled = false
+	bomb.stop_bomb()
 	Sfx.stop_fuse()
 	Sfx.set_tension(0.0)
 	Sfx.set_muffled(false)
