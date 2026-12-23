@@ -1,39 +1,121 @@
-[gd_scene load_steps=6 format=3 uid="uid://c038k74yxl07x"]
+[gd_scene format=3 uid="uid://c038k74yxl07x"]
 
 [ext_resource type="Script" uid="uid://doju6eu8hmth8" path="res://scenes/bomb/bomb.gd" id="1_76ftv"]
 [ext_resource type="Texture2D" uid="uid://demkv08ibthq0" path="res://assets/bomb.png" id="1_eax2s"]
 [ext_resource type="Texture2D" uid="uid://vycgbgopnolx" path="res://assets/fuse.png" id="2_76ftv"]
 [ext_resource type="Texture2D" uid="uid://c02owt2t33tmu" path="res://assets/fuse_empty.png" id="3_tvxi3"]
+[ext_resource type="Script" path="res://scenes/bomb/fuse_flame.gd" id="4_flame"]
+[ext_resource type="Script" path="res://scenes/bomb/bomb_face.gd" id="5_face"]
+[ext_resource type="Shader" path="res://shaders/bomb_heat.gdshader" id="6_heat"]
+[ext_resource type="Texture2D" path="res://scenes/effects/light_0.png" id="7_light"]
+[ext_resource type="Texture2D" path="res://scenes/effects/light_small.png" id="8_small"]
 
-[sub_resource type="Gradient" id="Gradient_eax2s"]
-offsets = PackedFloat32Array(0, 0.32, 0.76, 1)
-colors = PackedColorArray(0.98039216, 0.98039216, 0.98039216, 1, 0.6745098, 0.6745098, 0.6745098, 1, 0.41960785, 0.38039216, 0.36862746, 1, 0.05490196, 0.050980393, 0.039215688, 1)
+[sub_resource type="ShaderMaterial" id="heat"]
+resource_local_to_scene = true
+shader = ExtResource("6_heat")
 
-[node name="Bomb" type="Node2D"]
+[sub_resource type="CanvasItemMaterial" id="unshaded"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="sparks"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.45, 0.7, 0.88)
+colors = PackedColorArray(1, 1, 0.94, 1, 1, 0.84, 0.45, 1, 0.96, 0.52, 0.16, 1, 0.78, 0.25, 0.11, 1, 0.36, 0.13, 0.09, 1)
+
+[sub_resource type="Gradient" id="smoke"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.3, 0.6, 0.82)
+colors = PackedColorArray(0.32, 0.29, 0.28, 0.75, 0.42, 0.38, 0.37, 0.6, 0.5, 0.47, 0.46, 0.4, 0.5, 0.47, 0.46, 0.2)
+
+[sub_resource type="Curve" id="grow"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Bomb" type="Node2D" groups=["bomb"]]
 script = ExtResource("1_76ftv")
 
 [node name="BombSprite" type="Sprite2D" parent="."]
+material = SubResource("heat")
 position = Vector2(32, 124)
 texture = ExtResource("1_eax2s")
 
+[node name="Face" type="Node2D" parent="."]
+position = Vector2(32, 124)
+script = ExtResource("5_face")
+
 [node name="FuseBar" type="TextureProgressBar" parent="."]
-offset_right = 40.0
-offset_bottom = 40.0
-value = 100.0
+offset_right = 64.0
+offset_bottom = 96.0
+mouse_filter = 2
+max_value = 96.0
+value = 96.0
 fill_mode = 3
 texture_under = ExtResource("3_tvxi3")
 texture_progress = ExtResource("2_76ftv")
 
-[node name="FuseFire" type="CPUParticles2D" parent="FuseBar"]
-position = Vector2(32, 0)
-amount = 50
-lifetime = 0.25
-randomness = 0.8
-local_coords = true
+[node name="FuseSmoke" type="CPUParticles2D" parent="FuseBar"]
+position = Vector2(32, -4)
+emitting = false
+amount = 9
+lifetime = 1.1
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 1.5
 direction = Vector2(0, -1)
-gravity = Vector2(0, 0)
-initial_velocity_min = 80.0
+spread = 22.0
+gravity = Vector2(5, -14)
+initial_velocity_min = 12.0
+initial_velocity_max = 24.0
+scale_amount_min = 1.5
+scale_amount_max = 3.2
+scale_amount_curve = SubResource("grow")
+color_ramp = SubResource("smoke")
+
+[node name="FuseFire" type="CPUParticles2D" parent="FuseBar"]
+material = SubResource("unshaded")
+position = Vector2(32, 0)
+emitting = false
+amount = 16
+lifetime = 0.42
+randomness = 0.8
+lifetime_randomness = 0.5
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 190)
+initial_velocity_min = 25.0
+initial_velocity_max = 85.0
+color_ramp = SubResource("sparks")
+
+[node name="FuseRush" type="CPUParticles2D" parent="FuseBar"]
+material = SubResource("unshaded")
+position = Vector2(32, 0)
+emitting = false
+amount = 60
+lifetime = 0.55
+randomness = 0.6
+lifetime_randomness = 0.5
+direction = Vector2(0, -1)
+spread = 100.0
+gravity = Vector2(0, 210)
+initial_velocity_min = 50.0
 initial_velocity_max = 150.0
-scale_amount_min = 0.7
-scale_amount_max = 1.4
-color_ramp = SubResource("Gradient_eax2s")
+scale_amount_max = 2.0
+color_ramp = SubResource("sparks")
+
+[node name="Flame" type="Node2D" parent="FuseBar"]
+material = SubResource("unshaded")
+position = Vector2(32, 0)
+script = ExtResource("4_flame")
+
+[node name="Glow" type="PointLight2D" parent="FuseBar"]
+position = Vector2(32, 0)
+enabled = false
+color = Color(1, 0.66, 0.32, 1)
+energy = 0.4
+texture = ExtResource("8_small")
+
+[node name="Light" type="PointLight2D" parent="FuseBar"]
+position = Vector2(32, 0)
+enabled = false
+color = Color(1, 0.68, 0.38, 1)
+texture = ExtResource("7_light")

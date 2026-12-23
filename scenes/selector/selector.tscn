@@ -1,10 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://bn0rtwjn3iqqo"]
+[gd_scene format=3 uid="uid://bn0rtwjn3iqqo"]
 
 [ext_resource type="Script" uid="uid://bjdenelds3n2c" path="res://scenes/selector/selector.gd" id="1_ox2db"]
-[ext_resource type="Texture2D" uid="uid://dfor1aylm2f0l" path="res://assets/selector2.png" id="2_ox2db"]
+[ext_resource type="Texture2D" path="res://scenes/effects/light_small.png" id="2_light"]
 
-[node name="Selector" type="Node2D"]
+[node name="Selector" type="Node2D" groups=["selector"]]
 script = ExtResource("1_ox2db")
 
-[node name="SelectorSprite" type="Sprite2D" parent="."]
-texture = ExtResource("2_ox2db")
+[node name="Glow" type="PointLight2D" parent="."]
+enabled = false
+color = Color(0.86, 0.9, 1, 1)
+texture = ExtResource("2_light")
