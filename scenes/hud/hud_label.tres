@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3]
+
+[ext_resource type="FontFile" uid="uid://dlauy476rw58q" path="res://assets/BoldPixels.ttf" id="1"]
+
+[resource]
+line_spacing = 0.0
+font = ExtResource("1")
+outline_size = 3
+outline_color = Color(0.14117648, 0.12941177, 0.101960786, 1)
