@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Bomb Defusal"
-run/main_scene="uid://8bfd0an2qw0s"
+run/main_scene="res://scenes/main_menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://5cy7o54rcwky"
 
@@ -33,6 +33,10 @@ window/size/window_width_override=768
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
+
+[gui]
+
+common/show_focus_state_on_pointer_event=2
 
 [input]
 
