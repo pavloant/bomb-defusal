@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://cxsxesiqt1ldj"]
+
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="2"]
+[ext_resource type="Script" path="res://scenes/main_menu/menu_backdrop.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://c038k74yxl07x" path="res://scenes/bomb/bomb.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu/level_select.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu/how_to_play.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu/settings_page.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu/credits_page.tscn" id="8"]
+
+[sub_resource type="Gradient" id="EmberColors"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.18, 0.5, 0.8)
+colors = PackedColorArray(1, 0.86, 0.5, 1, 0.95, 0.5, 0.15, 1, 0.62, 0.27, 0.11, 1, 0.29, 0.2, 0.16, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("3")
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2(128, 246)
+amount = 26
+lifetime = 7.0
+preprocess = 7.0
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(136, 2)
+direction = Vector2(0.25, -1)
+spread = 14.0
+gravity = Vector2(1.5, -2)
+initial_velocity_min = 14.0
+initial_velocity_max = 34.0
+scale_amount_max = 2.0
+color_ramp = SubResource("EmberColors")
+
+[node name="Home" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Bomb" parent="Home" instance=ExtResource("4")]
+position = Vector2(186, 48)
+
+[node name="Title" type="Control" parent="Home"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="BOMB1" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -6.0
+offset_right = 48.0
+offset_bottom = 58.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+theme_type_variation = &"HeaderLabel"
+text = "B"
+
+[node name="BOMB2" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -6.0
+offset_right = 84.0
+offset_bottom = 58.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+theme_type_variation = &"HeaderLabel"
+text = "O"
+
+[node name="BOMB3" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = -6.0
+offset_right = 120.0
+offset_bottom = 58.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+theme_type_variation = &"HeaderLabel"
+text = "M"
+
+[node name="BOMB4" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = -6.0
+offset_right = 156.0
+offset_bottom = 58.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+theme_type_variation = &"HeaderLabel"
+text = "B"
+
+[node name="DEFUSAL1" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 46.0
+offset_right = 31.0
+offset_bottom = 78.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+text = "D"
+
+[node name="DEFUSAL2" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 46.0
+offset_right = 51.0
+offset_bottom = 78.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+text = "E"
+
+[node name="DEFUSAL3" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 46.0
+offset_right = 71.0
+offset_bottom = 78.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+text = "F"
+
+[node name="DEFUSAL4" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 46.0
+offset_right = 91.0
+offset_bottom = 78.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+text = "U"
+
+[node name="DEFUSAL5" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 46.0
+offset_right = 111.0
+offset_bottom = 78.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+text = "S"
+
+[node name="DEFUSAL6" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 46.0
+offset_right = 131.0
+offset_bottom = 78.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+text = "A"
+
+[node name="DEFUSAL7" type="Label" parent="Home/Title"]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 46.0
+offset_right = 151.0
+offset_bottom = 78.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+text = "L"
+
+[node name="Buttons" type="Control" parent="Home"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Play" type="Button" parent="Home/Buttons"]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 19.0
+text = "PLAY"
+alignment = 0
+
+[node name="NightShift" type="Button" parent="Home/Buttons"]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 19.0
+text = "NIGHT SHIFT"
+alignment = 0
+
+[node name="HowToPlay" type="Button" parent="Home/Buttons"]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 19.0
+text = "HOW TO PLAY"
+alignment = 0
+
+[node name="Settings" type="Button" parent="Home/Buttons"]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 19.0
+text = "SETTINGS"
+alignment = 0
+
+[node name="Credits" type="Button" parent="Home/Buttons"]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 19.0
+text = "CREDITS"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Home/Buttons"]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 19.0
+text = "QUIT"
+alignment = 0
+
+[node name="Hint" type="PanelContainer" parent="Home"]
+layout_mode = 0
+custom_minimum_size = Vector2(100, 34)
+offset_left = 146.0
+offset_top = 200.0
+offset_right = 246.0
+offset_bottom = 234.0
+theme_type_variation = &"BoardPanel"
+
+[node name="Text" type="Label" parent="Home/Hint"]
+layout_mode = 2
+theme_type_variation = &"SmallLightLabel"
+text = "15 bombs"
+
+[node name="LevelSelect" parent="." instance=ExtResource("5")]
+layout_mode = 1
+
+[node name="HowToPlay" parent="." instance=ExtResource("6")]
+layout_mode = 1
+
+[node name="SettingsPage" parent="." instance=ExtResource("7")]
+layout_mode = 1
+
+[node name="CreditsPage" parent="." instance=ExtResource("8")]
+layout_mode = 1
