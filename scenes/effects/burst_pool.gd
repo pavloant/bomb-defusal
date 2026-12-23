@@ -27,8 +27,8 @@ func _ready() -> void:
 
 	_add(Kind.DUST, 24, {"amount": 9, "life": 0.5, "speed": Vector2(26, 62), "size": Vector2(1, 2.6),
 			"radius": 6.0, "ramp": dust, "damping": 85.0})
-	_add(Kind.PUFF, 8, {"amount": 12, "life": 0.36, "speed": Vector2(50, 100), "size": Vector2(1, 2.6),
-			"radius": 5.0, "ramp": puff, "damping": 140.0, "unshaded": true})
+	_add(Kind.PUFF, 8, {"amount": 10, "life": 0.34, "speed": Vector2(40, 95), "size": Vector2(1, 2.2),
+			"radius": 9.0, "rim": true, "ramp": puff, "damping": 140.0, "unshaded": true})
 	_add(Kind.SPARK, 8, {"amount": 12, "life": 0.4, "speed": Vector2(50, 120), "size": Vector2(1, 1.4),
 			"radius": 1.0, "ramp": HEAT_RAMP, "damping": 60.0, "gravity": 160.0, "unshaded": true})
 	_add(Kind.FLARE, 3, {"amount": 44, "life": 0.7, "speed": Vector2(60, 190), "size": Vector2(1, 2.4),
@@ -110,7 +110,9 @@ func _add(kind: Kind, copies: int, setup: Dictionary) -> void:
 		particles.amount = setup.amount
 		particles.lifetime = setup.life
 		particles.lifetime_randomness = 0.55
-		particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+		# From the rim only: the number on the plate stays readable.
+		particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE if setup.get("rim", false) \
+				else CPUParticles2D.EMISSION_SHAPE_SPHERE
 		particles.emission_sphere_radius = setup.radius
 		particles.initial_velocity_min = setup.speed.x
 		particles.initial_velocity_max = setup.speed.y

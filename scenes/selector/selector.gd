@@ -3,6 +3,7 @@ extends Node2D
 ## The cursor. Its four corners are drawn separately and only ever move by whole
 ## pixels, so it can pulse, squash and stretch without scaling the sprite. The
 ## movement is a damped spring: however fast the moves come, it settles by itself.
+## Its z_index is above Effects, so that no debris ever hides the player.
 
 const TEXTURE := preload("res://assets/selector2.png")
 const CORNER := Vector2(24, 24)
