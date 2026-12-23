@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://8bfd0an2qw0s"]
+[gd_scene load_steps=9 format=3 uid="uid://8bfd0an2qw0s"]
 
 [ext_resource type="Script" uid="uid://buasawsgk8kuo" path="res://scenes/game/game.gd" id="1_7h61r"]
 [ext_resource type="PackedScene" uid="uid://b8cfreb6gvv3e" path="res://scenes/play_plate/play_plate.tscn" id="1_sul5r"]
@@ -6,11 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://bn0rtwjn3iqqo" path="res://scenes/selector/selector.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://dy8l15k6kr051" path="res://scenes/selector_controller/selector_controller.tscn" id="4_kelw5"]
 [ext_resource type="PackedScene" uid="uid://c038k74yxl07x" path="res://scenes/bomb/bomb.tscn" id="5_lfrn8"]
+[ext_resource type="PackedScene" path="res://scenes/effects/effects.tscn" id="6_effects"]
+[ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="7_hud"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_7h61r")
-
-[node name="GameOverlay" parent="." instance=ExtResource("2_5i0tg")]
 
 [node name="PlayPlate" parent="." instance=ExtResource("1_sul5r")]
 position = Vector2(16, 40)
@@ -21,3 +21,9 @@ position = Vector2(16, 40)
 
 [node name="Bomb" parent="." instance=ExtResource("5_lfrn8")]
 position = Vector2(186, 48)
+
+[node name="Effects" parent="." instance=ExtResource("6_effects")]
+
+[node name="Hud" parent="." instance=ExtResource("7_hud")]
+
+[node name="GameOverlay" parent="." instance=ExtResource("2_5i0tg")]

@@ -12,19 +12,13 @@ func _ready() -> void:
 
 
 func apply_step() -> void:
-	if is_cleared:
-		return
-
-	# Logically it's always a 1-use plate:
-	value = max(value - 1, 0)
-
-	if value == 0:
-		_clear_plate()
-
-
-func _clear_plate() -> void:
+	# Logically it's always a 1-use plate
+	value = 0
 	is_cleared = true
+	visible = false
 
-	var tween := create_tween()
-	tween.tween_property(self, "scale", self.scale * 0.2, 0.2)
-	tween.parallel().tween_property(self, "modulate:a", 0.0, 0.2)
+
+func undo_step() -> void:
+	value = 1
+	is_cleared = false
+	visible = true
