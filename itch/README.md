@@ -73,8 +73,8 @@ Edit theme > Screenshots > Sidebar.
 
 ## 2. Profil nieGRAMotny
 
-Pomysł: kartka z zeszytu. W „nieGRAMotny” siedzi GRAM, więc te litery to klawisze, a resztę
-nauczyciel podkreślił na czerwono.
+Pomysł: „niegramotny” + „gram” (w gry wideo) = lubię grać, ale gram kiepsko. Grafiki to kartka
+z zeszytu: GRAM ułożono z klawiszy, a resztę nauczyciel podkreślił na czerwono.
 
 | Co | Wartość |
 | --- | --- |
