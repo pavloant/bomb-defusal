@@ -22,10 +22,26 @@ var music_volume: float = 0.7       # 0..1
 var sfx_volume: float = 0.9         # 0..1
 var screen_shake: bool = true
 var flashes: bool = true            # false = no full-screen flashes (photosensitivity)
+var fullscreen: bool = false        # desktop only; browsers decide themselves
 
 
 func _ready() -> void:
 	load_game()
+	if fullscreen and not OS.has_feature("web"):
+		set_fullscreen(true)
+
+
+## The real state: in a browser the player can leave full screen with Escape.
+func is_fullscreen() -> bool:
+	return DisplayServer.window_get_mode() in [
+		DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+
+
+func set_fullscreen(enabled: bool) -> void:
+	fullscreen = enabled
+	if enabled != is_fullscreen():
+		DisplayServer.window_set_mode(
+			DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED)
 
 
 func get_stars(level: int) -> int:
@@ -73,6 +89,7 @@ func save_game() -> void:
 	cfg.set_value("settings", "sfx_volume", sfx_volume)
 	cfg.set_value("settings", "screen_shake", screen_shake)
 	cfg.set_value("settings", "flashes", flashes)
+	cfg.set_value("settings", "fullscreen", fullscreen)
 	cfg.save(SAVE_PATH)
 
 
@@ -88,3 +105,4 @@ func load_game() -> void:
 	sfx_volume = cfg.get_value("settings", "sfx_volume", sfx_volume)
 	screen_shake = cfg.get_value("settings", "screen_shake", screen_shake)
 	flashes = cfg.get_value("settings", "flashes", flashes)
+	fullscreen = cfg.get_value("settings", "fullscreen", fullscreen)

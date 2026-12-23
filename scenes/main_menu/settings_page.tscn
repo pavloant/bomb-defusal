@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://ckraal66dsnx7"]
+
+[ext_resource type="Script" path="res://scenes/main_menu/settings_page.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/main_menu/menu_row.gd" id="2"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="3"]
+
+[node name="SettingsPage" type="Control" node_paths=PackedStringArray("back_button", "first_focus")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("3")
+script = ExtResource("1")
+back_button = NodePath("Back")
+first_focus = NodePath("Rows/Music")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 250.0
+offset_bottom = 40.0
+theme_type_variation = &"HeaderLabel"
+text = "SETTINGS"
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 52.0
+offset_right = 240.0
+offset_bottom = 167.0
+theme_override_constants/separation = 4
+
+[node name="Music" type="Control" parent="Rows"]
+custom_minimum_size = Vector2(200, 19)
+layout_mode = 2
+script = ExtResource("2")
+text = "MUSIC"
+
+[node name="Sound" type="Control" parent="Rows"]
+custom_minimum_size = Vector2(200, 19)
+layout_mode = 2
+script = ExtResource("2")
+text = "SOUND"
+
+[node name="Shake" type="Control" parent="Rows"]
+custom_minimum_size = Vector2(200, 19)
+layout_mode = 2
+script = ExtResource("2")
+text = "SCREEN SHAKE"
+is_switch = true
+
+[node name="Flashes" type="Control" parent="Rows"]
+custom_minimum_size = Vector2(200, 19)
+layout_mode = 2
+script = ExtResource("2")
+text = "FLASHES"
+is_switch = true
+
+[node name="Fullscreen" type="Control" parent="Rows"]
+custom_minimum_size = Vector2(200, 19)
+layout_mode = 2
+script = ExtResource("2")
+text = "FULLSCREEN"
+is_switch = true
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 212.0
+offset_right = 80.0
+offset_bottom = 231.0
+text = "BACK"

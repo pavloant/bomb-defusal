@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://xvdhegsmxgrs"]
+
+[ext_resource type="Script" path="res://scenes/main_menu/credits_page.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="2"]
+
+[node name="CreditsPage" type="Control" node_paths=PackedStringArray("back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+script = ExtResource("1")
+back_button = NodePath("Back")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 250.0
+offset_bottom = 40.0
+theme_type_variation = &"HeaderLabel"
+text = "CREDITS"
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 248.0
+offset_bottom = 204.0
+
+[node name="Window" type="Control" parent="Panel"]
+clip_contents = true
+layout_mode = 2
+
+[node name="Lines" type="VBoxContainer" parent="Panel/Window"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 212.0
+offset_right = 72.0
+offset_bottom = 231.0
+text = "BACK"
