@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bp3splqaptjqn"]
+
+[ext_resource type="Texture2D" uid="uid://bg7kol5mho3jl" path="res://assets/start_plate.png" id="1_gth5e"]
+[ext_resource type="Script" uid="uid://31ok2q1t56jy" path="res://scenes/start_plate/start_plate.gd" id="1_wegok"]
+[ext_resource type="LabelSettings" uid="uid://crv756130g718" path="res://resources/plate_label.tres" id="2_wegok"]
+
+[node name="StartPlate" type="Node2D"]
+script = ExtResource("1_wegok")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_gth5e")
+centered = false
+
+[node name="Label" type="Label" parent="."]
+offset_right = 16.0
+offset_bottom = 16.0
+label_settings = ExtResource("2_wegok")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,23 @@
+[gd_scene load_steps=7 format=3 uid="uid://8bfd0an2qw0s"]
+
+[ext_resource type="Script" uid="uid://buasawsgk8kuo" path="res://scenes/game/game.gd" id="1_7h61r"]
+[ext_resource type="PackedScene" uid="uid://b8cfreb6gvv3e" path="res://scenes/play_plate/play_plate.tscn" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://clmvy48ggk0yw" path="res://scenes/game_overlay/game_overlay.tscn" id="2_5i0tg"]
+[ext_resource type="PackedScene" uid="uid://bn0rtwjn3iqqo" path="res://scenes/selector/selector.tscn" id="3_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://dy8l15k6kr051" path="res://scenes/selector_controller/selector_controller.tscn" id="4_kelw5"]
+[ext_resource type="PackedScene" uid="uid://c038k74yxl07x" path="res://scenes/bomb/bomb.tscn" id="5_lfrn8"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_7h61r")
+
+[node name="GameOverlay" parent="." instance=ExtResource("2_5i0tg")]
+
+[node name="PlayPlate" parent="." instance=ExtResource("1_sul5r")]
+position = Vector2(16, 40)
+
+[node name="Selector" parent="." instance=ExtResource("3_0sr1o")]
+
+[node name="SelectorController" parent="." instance=ExtResource("4_kelw5")]
+
+[node name="Bomb" parent="." instance=ExtResource("5_lfrn8")]
+position = Vector2(186, 48)

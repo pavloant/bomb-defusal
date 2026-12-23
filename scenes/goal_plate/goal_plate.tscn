@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://m0awjmy7ij4f"]
+
+[ext_resource type="Script" uid="uid://bffmff6wdmq32" path="res://scenes/goal_plate/goal_plate.gd" id="1_2wol3"]
+[ext_resource type="Texture2D" uid="uid://dqa3jo5ct3urw" path="res://assets/goal_plate.png" id="2_hftle"]
+
+[node name="GoalPlate" type="Node2D"]
+script = ExtResource("1_2wol3")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_hftle")
+centered = false
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0

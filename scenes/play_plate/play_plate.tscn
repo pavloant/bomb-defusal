@@ -1,0 +1,23 @@
+[gd_scene load_steps=7 format=3 uid="uid://b8cfreb6gvv3e"]
+
+[ext_resource type="Script" uid="uid://0n41au58nedm" path="res://scenes/play_plate/play_plate.gd" id="1_i78hi"]
+[ext_resource type="Texture2D" uid="uid://dqhfmagd5mtaw" path="res://assets/play_plate.png" id="1_ruiyb"]
+[ext_resource type="PackedScene" uid="uid://m0awjmy7ij4f" path="res://scenes/goal_plate/goal_plate.tscn" id="2_r1gux"]
+[ext_resource type="PackedScene" uid="uid://dbjoq58nkbbmm" path="res://scenes/number_plate/number_plate.tscn" id="3_my1lb"]
+[ext_resource type="Script" uid="uid://db2s6i4m5pv08" path="res://scenes/play_plate/_grid_debug.gd" id="3_p57vd"]
+[ext_resource type="PackedScene" uid="uid://bp3splqaptjqn" path="res://scenes/start_plate/start_plate.tscn" id="4_td3ep"]
+
+[node name="PlayPlate" type="Node2D"]
+script = ExtResource("1_i78hi")
+goal_plate_scene = ExtResource("2_r1gux")
+number_plate_scene = ExtResource("3_my1lb")
+start_plate_scene = ExtResource("4_td3ep")
+
+[node name="PlateSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_ruiyb")
+centered = false
+
+[node name="_GridDebug" type="Node2D" parent="."]
+script = ExtResource("3_p57vd")
+
+[node name="Tiles" type="Node2D" parent="."]

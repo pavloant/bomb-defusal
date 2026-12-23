@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dy8l15k6kr051"]
+
+[ext_resource type="Script" uid="uid://bcxbgupsrlncg" path="res://scenes/selector_controller/selector_controller.gd" id="1_ffh8v"]
+
+[node name="SelectorController" type="Node"]
+script = ExtResource("1_ffh8v")

@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://clmvy48ggk0yw"]
+
+[ext_resource type="Script" uid="uid://dthapwi8k3pw6" path="res://scenes/game_overlay/game_overlay.gd" id="1_w3jfy"]
+[ext_resource type="LabelSettings" uid="uid://ctmrpo8kepg8n" path="res://resources/game_overlay_label.tres" id="2_didfi"]
+
+[node name="GameOverlay" type="CanvasLayer"]
+script = ExtResource("1_w3jfy")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="LabelStuck" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "YOU'RE STUCK."
+label_settings = ExtResource("2_didfi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelBomb" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "BOMB EXPLODED!"
+label_settings = ExtResource("2_didfi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelDefused" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "BOMB DEFUSED!"
+label_settings = ExtResource("2_didfi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer/Buttons"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+text = "RESTART"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer/Buttons"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+text = "EXIT"

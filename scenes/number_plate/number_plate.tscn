@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbjoq58nkbbmm"]
+
+[ext_resource type="Script" uid="uid://l828bksswu2j" path="res://scenes/number_plate/number_plate.gd" id="1_l54yl"]
+[ext_resource type="Texture2D" uid="uid://lxvhmv7b3p7j" path="res://assets/number_plate.png" id="2_24nge"]
+[ext_resource type="LabelSettings" uid="uid://crv756130g718" path="res://resources/plate_label.tres" id="3_qarwb"]
+
+[node name="NumberPlate" type="Node2D"]
+script = ExtResource("1_l54yl")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_24nge")
+centered = false
+
+[node name="Label" type="Label" parent="."]
+offset_left = 1.0
+offset_right = 17.0
+offset_bottom = 16.0
+text = "1"
+label_settings = ExtResource("3_qarwb")
+horizontal_alignment = 1
+vertical_alignment = 1
