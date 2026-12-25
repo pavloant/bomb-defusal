@@ -1,6 +1,7 @@
 # Zestaw na itch.io
 
-Wszystko, co trzeba wkleić i wgrać. Podgląd obu stron: otwórz `preview.html` w przeglądarce.
+Wszystko, co trzeba wkleić i wgrać. Najwygodniej: otwórz `wklejki.html`, tam każde pole ma
+przycisk „Kopiuj”. Podgląd obu stron: otwórz `preview.html` w przeglądarce.
 Teksty na strony są po angielsku, tak jak gra.
 
 ## 1. Strona gry
@@ -80,8 +81,8 @@ z zeszytu: GRAM ułożono z klawiszy, a resztę nauczyciel podkreślił na czerw
 | --- | --- |
 | Display name | nieGRAMotny |
 | Adres | `niegramotny.itch.io`, jeśli nazwa jest wolna |
-| Avatar | `profile/avatar.png`, 400 x 400, ten sam co w social mediach |
-| Banner | `profile/banner.png`, 960 x 320 |
+| Avatar | `profile/avatar.png`, 1024 x 1024 (odtworzony z JPEG-a; oryginalny rozmiar 256 x 256: `source/avatar-256.png`, bez tła: `profile/avatar-transparent.png`) |
+| Banner | `profile/banner.png`, 960 x 270 |
 | Background | `profile/background.png`, powtarzane w obu kierunkach |
 | Bio | `profile/bio.html` |
 | Logo bez tła, na jasne tła | `profile/logo.png` |

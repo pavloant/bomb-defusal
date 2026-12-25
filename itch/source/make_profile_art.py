@@ -95,19 +95,15 @@ def small_text(img, xy, text, colour):
 
 
 def portrait():
-    """The author's avatar without its flat background, back on its own 160x160 pixel grid."""
-    src = Image.open("itch/source/avatar-original.jpg").convert("RGB")
-    small = Image.new("RGB", (160, 160))
-    for y in range(160):
-        for x in range(160):
-            small.putpixel((x, y), src.getpixel((int(x * 2.5 + 1.25), int(y * 2.5 + 1.25))))
+    """The author's avatar (256x256, rebuilt from the JPEG) without its flat background."""
+    img = Image.open("itch/source/avatar-256.png").convert("RGB")
     key = (255, 0, 255)
-    for corner in ((0, 0), (159, 0), (0, 159), (159, 159)):
-        ImageDraw.floodfill(small, corner, key, thresh=40)
-    cut = small.convert("RGBA")
+    for corner in ((0, 0), (255, 0), (0, 255), (255, 255)):
+        ImageDraw.floodfill(img, corner, key)
+    cut = img.convert("RGBA")
     pixels = cut.load()
-    for y in range(160):
-        for x in range(160):
+    for y in range(256):
+        for x in range(256):
             if pixels[x, y][:3] == key:
                 pixels[x, y] = (0, 0, 0, 0)
     return cut
@@ -121,15 +117,14 @@ def main():
     probe = Image.new("RGB", (400, 60))
     width = wordmark(probe, 0, 8)
 
-    # banner 960x320: the wordmark at 3x, the author at 2x, standing on the bottom edge
-    img = paper(320, 107, 10, 12)
-    end = wordmark(img, 16, 38)
-    small_text(img, (end - 24, 18), "ort.!", RED)
-    img = img.resize((960, 321), Image.NEAREST).crop((0, 0, 960, 320))
+    # banner 960x270: the wordmark at 3x, the author at 1x, standing on the bottom edge
+    img = paper(320, 90, 10, 12)
+    end = wordmark(img, 18, 33)
+    small_text(img, (end - 24, 13), "ort.!", RED)
+    img = img.resize((960, 270), Image.NEAREST)
     man = portrait()
     man = man.crop(man.getbbox())
-    man = man.resize((man.width * 2, man.height * 2), Image.NEAREST)
-    img.paste(man, (960 - man.width - 6, 320 - man.height), man)
+    img.paste(man, (960 - man.width - 18, 270 - man.height), man)
     save(img, "banner.png", 1)
 
     # logo, transparent
@@ -144,7 +139,8 @@ def main():
     save(logo, "logo.png", 4)
 
     # avatar: the same picture as on the author's social media
-    Image.open("itch/source/avatar-original.jpg").save(OUT + "avatar.png", optimize=True)
+    Image.open("itch/source/avatar-256.png").resize((1024, 1024), Image.NEAREST).save(OUT + "avatar.png", optimize=True)
+    portrait().resize((1024, 1024), Image.NEAREST).save(OUT + "avatar-transparent.png", optimize=True)
 
     # small key icon, spare
     img = paper(64, 64, 14, 6)
