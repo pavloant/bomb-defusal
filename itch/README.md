@@ -80,11 +80,12 @@ z zeszytu: GRAM ułożono z klawiszy, a resztę nauczyciel podkreślił na czerw
 | --- | --- |
 | Display name | nieGRAMotny |
 | Adres | `niegramotny.itch.io`, jeśli nazwa jest wolna |
-| Avatar | `profile/avatar.png`, 512 x 512 |
-| Banner | `profile/banner.png`, 960 x 240 |
+| Avatar | `profile/avatar.png`, 400 x 400, ten sam co w social mediach |
+| Banner | `profile/banner.png`, 960 x 320 |
 | Background | `profile/background.png`, powtarzane w obu kierunkach |
 | Bio | `profile/bio.html` |
 | Logo bez tła, na jasne tła | `profile/logo.png` |
+| Zapasowa ikona z klawiszem G | `profile/icon-g.png` |
 
 | Pole koloru | Kolor |
 | --- | --- |
