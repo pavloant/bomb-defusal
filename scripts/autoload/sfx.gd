@@ -9,6 +9,7 @@ const SFX_BUS := &"SFX"
 
 const MASTER_DB: float = -2.0          # headroom for many sounds at once
 const LIMIT_DB: float = -1.0
+const WEB_MASTER_DB: float = -6.5      # the web skips the limiter, so peaks need more room
 
 const POOL_SIZE: int = 14
 const SAME_SOUND_GAP_MSEC: int = 28     # a whole board of plates landing must not clip
@@ -261,12 +262,14 @@ func _load_streams() -> void:
 
 
 func _create_buses() -> void:
-	for bus: StringName in [MUSIC_BUS, SFX_BUS]:
-		if AudioServer.get_bus_index(bus) == -1:
-			AudioServer.add_bus()
-			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
-			AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
-	AudioServer.set_bus_volume_db(0, MASTER_DB)
+	# Not add_bus(): on the web Godot 4.7 puts that bus before Master, which cuts Master off
+	# from the speakers and leaves the whole game silent.
+	var names: Array[StringName] = [&"Master", MUSIC_BUS, SFX_BUS]
+	AudioServer.bus_count = names.size()
+	for i in range(1, names.size()):
+		AudioServer.set_bus_name(i, names[i])
+		AudioServer.set_bus_send(i, names[0])
+	AudioServer.set_bus_volume_db(0, WEB_MASTER_DB if OS.has_feature("web") else MASTER_DB)
 	var limiter := AudioEffectHardLimiter.new()
 	limiter.ceiling_db = LIMIT_DB
 	AudioServer.add_bus_effect(0, limiter)
