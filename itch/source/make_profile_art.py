@@ -101,7 +101,6 @@ def portrait():
     for y in range(160):
         for x in range(160):
             small.putpixel((x, y), src.getpixel((int(x * 2.5 + 1.25), int(y * 2.5 + 1.25))))
-    small = small.quantize(128, dither=Image.Dither.NONE).convert("RGB")
     key = (255, 0, 255)
     for corner in ((0, 0), (159, 0), (0, 159), (159, 159)):
         ImageDraw.floodfill(small, corner, key, thresh=40)
